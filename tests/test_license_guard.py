@@ -85,6 +85,10 @@ def test_missing_license_fails(license: str | None) -> None:
         "pedalboard",
         "mixxx",
         "@scope/mixxx",
+        "mlx-audio-io",
+        "mlx_audio_io",
+        "soundfile",
+        "PySoundFile",
     ],
 )
 def test_deny_list_fails_even_with_a_permissive_license(name: str) -> None:

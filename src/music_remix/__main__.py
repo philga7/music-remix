@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from music_remix.config import ConfigError, load_settings
+from music_remix.platforms import UNSUPPORTED, SongError, tools_for
 
 
 def main() -> int:
@@ -11,6 +12,9 @@ def main() -> int:
     except ConfigError as error:
         print(f"music-remix: {error}", file=sys.stderr)
         return 2
+
+    if settings.setup:
+        return setup(settings.folder)
 
     from music_remix.server import serve
 
@@ -22,6 +26,20 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    return 0
+
+
+def setup(folder: Path) -> int:
+    tools = tools_for(folder)
+    if not tools:
+        print(f"music-remix: {UNSUPPORTED}", file=sys.stderr)
+        return 1
+    try:
+        tools.engine.setup()
+    except SongError as error:
+        print(f"music-remix: {error}", file=sys.stderr)
+        return 1
+    print("The model is ready. Start the app with: uv run music-remix")
     return 0
 
 

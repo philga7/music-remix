@@ -84,6 +84,7 @@ def test_process_listens_on_loopback(tmp_path: Path) -> None:
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
+    (tmp_path / "music-remix.toml").write_text(f"[stems]\nfolder = '{tmp_path}/data'\n")
     process = subprocess.Popen(
         [sys.executable, "-m", "music_remix", "--port", str(port)], cwd=tmp_path, env={}
     )

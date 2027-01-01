@@ -2,7 +2,8 @@
 
 Music Remix is proprietary ([LICENSE](LICENSE)). It uses the software below under its own licenses. CI rejects any
 GPL, AGPL or LGPL dependency, and these by name: Rubber Band, pyrubberband, essentia, aubio, libkeyfinder,
-pedalboard and Mixxx.
+pedalboard, Mixxx, mlx-audio-io and soundfile. It also looks inside installed packages for those licenses, because
+the last two say MIT and BSD but ship LGPL libraries.
 
 ## In this repository
 
@@ -17,13 +18,16 @@ pedalboard and Mixxx.
 | uv and uv_build | Python packages and builds | MIT OR Apache-2.0 |
 | gitleaks | Secret scan | MIT |
 
+## Downloaded by `uv run music-remix setup`
+
+| What | Used for | License |
+|---|---|---|
+| htdemucs weights, converted for MLX ([ssmall256/demucs-mlx](https://huggingface.co/ssmall256/demucs-mlx)) | Splitting songs | **Private listening only.** The model's author says the MIT license does not cover the weights and that they are provided "only for scientific purposes" ([demucs issue 327](https://github.com/facebookresearch/demucs/issues/327)). The MIT label on the converted copy does not change that. Phil approved private listening. Kept outside the repository and never committed |
+
 ## Planned, not installed yet
 
 | What | License | Notes |
 |---|---|---|
-| demucs, with the htdemucs model | MIT (code) | The author marks the **weights** for scientific use only. Phil approved them for private listening only. They are downloaded on Phil's Mac at install and never committed. The PyTorch package requires `lameenc`, which is LGPL, so the license guard will reject it until that is settled |
-| demucs-mlx | MIT | Runs the same model on the Mac. Needs no LGPL package |
-| librosa | ISC | Requires `soxr`, which is LGPL, so the license guard will reject it until that is settled. Also requires `soundfile`, which ships the LGPL library libsndfile inside |
 | Signalsmith Stretch | MIT | Time stretching. The `python-stretch` binding is MIT too |
 
 ## Installed packages
@@ -40,6 +44,7 @@ pedalboard and Mixxx.
 | ast-serialize | 0.13.1 | MIT |
 | click | 8.5.1 | BSD-3-Clause |
 | colorama | 0.4.6 | BSD License |
+| demucs-mlx | 1.6.1 | MIT License |
 | fastapi | 0.170.9 | MIT |
 | h11 | 0.16.0 | MIT License |
 | httpcore2 | 2.18.4 | BSD-3-Clause |
@@ -48,8 +53,12 @@ pedalboard and Mixxx.
 | idna | 3.22 | BSD-3-Clause |
 | iniconfig | 2.3.1 | MIT |
 | librt | 0.17.0 | MIT |
+| mlx | 0.32.5 | MIT |
+| mlx-metal | 0.32.5 | MIT |
+| mlx-spectro | 0.9.10 | MIT |
 | mypy | 2.5.0 | MIT |
 | mypy-extensions | 1.2.0 | MIT |
+| numpy | 2.6.0 | BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0 |
 | opentelemetry-api | 1.46.2 | Apache-2.0 |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pathspec | 1.1.1 | Mozilla Public License 2.0 (MPL 2.0) |
@@ -61,6 +70,7 @@ pedalboard and Mixxx.
 | ruff | 0.17.8 | MIT |
 | starlette | 1.11.2 | BSD-3-Clause |
 | tinycss2 | 1.5.1 | BSD License |
+| tqdm | 4.70.2 | MPL-2.0 AND MIT |
 | truststore | 0.10.5 | MIT |
 | typing-extensions | 4.16.0 | PSF-2.0 |
 | typing-inspection | 0.4.5 | MIT |

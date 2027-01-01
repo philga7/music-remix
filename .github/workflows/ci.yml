@@ -41,7 +41,7 @@ jobs:
       - name: Ledger pin and tokens
         run: uv run python -m guards.ledger
 
-  # Linux CPU only. Installs packages and nothing else: no model weights, no audio.
+  # Linux CPU only. Installs packages and nothing else: no model weights, no audio, no splitting engine.
   tests:
     name: Lint, types and tests
     runs-on: ubuntu-latest
@@ -80,11 +80,33 @@ jobs:
       - name: Tests
         run: uv run pytest
 
+  # The only place where songs are really read and split: the engine needs Apple's Metal. Generated audio and a tiny
+  # random model, so this proves the wiring, not the sound. The runner's GPU is virtual, so never measure speed here.
+  mac:
+    name: Reading and splitting on a Mac
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Apple Silicon, or the tests below would be skipped
+        run: test "$(uname -m)" = arm64
+      - name: Install Python packages
+        run: uv sync --locked
+      - name: Licenses, including what is inside the Mac packages
+        run: uv run python -m guards.licenses
+      - name: Type-check with the Mac packages installed
+        run: uv run mypy
+      - name: Mac tests
+        run: uv run pytest -m mac
+
   # One name to require in a branch rule. It passes only when every job above passed.
   gate:
     name: CI passed
     runs-on: ubuntu-latest
-    needs: [guards, tests]
+    needs: [guards, tests, mac]
     if: always()
     steps:
       - name: Every job passed

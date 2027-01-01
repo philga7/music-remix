@@ -6,7 +6,12 @@ readme = "README.md"
 license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.170.9", "uvicorn>=0.58.0"]
+dependencies = [
+  "fastapi>=0.170.9",
+  "uvicorn>=0.58.0",
+  # The stem splitter needs Metal. Everything that uses it, or numpy, which comes with it, is in music_remix/macos/.
+  "demucs-mlx==1.6.1 ; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 
 [project.scripts]
 music-remix = "music_remix.__main__:main"
@@ -18,10 +23,16 @@ dev = ["httpx2>=2.18", "mypy>=1.18", "pytest>=9.0", "ruff>=0.14", "tinycss2>=1.4
 requires = ["uv_build>=0.11,<0.12"]
 build-backend = "uv_build"
 
+[tool.uv]
+# demucs-mlx asks for mlx-audio-io, which contains LAME and libsoxr (LGPL) although it says MIT. Only demucs-mlx's
+# own file reading and writing needs it, and this app does both itself.
+exclude-dependencies = ["mlx-audio-io"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q --strict-markers"
+markers = ["mac: needs macOS on Apple Silicon"]
 
 [tool.ruff]
 line-length = 110
@@ -39,5 +50,5 @@ strict = true
 files = ["src", "guards", "tests"]
 
 [[tool.mypy.overrides]]
-module = "tinycss2.*"
+module = ["tinycss2.*", "numpy.*", "mlx.*", "demucs_mlx.*"]
 ignore_missing_imports = true
