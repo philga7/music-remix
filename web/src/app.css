@@ -15,3 +15,26 @@ body {
 	outline: 2px solid var(--ledger-blue);
 	outline-offset: 2px;
 }
+
+button {
+	min-height: 2rem;
+	padding: 0 0.75rem;
+	background: none;
+	color: var(--ledger-text);
+	border: 1px solid var(--ledger-control-line);
+	border-radius: var(--radius-md);
+	font-size: 0.75rem;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+@media (max-width: 39.99rem) {
+	button {
+		min-height: 44px;
+		border-radius: var(--radius-lg);
+	}
+}

@@ -31,6 +31,9 @@ guard will reject them as soon as they are added. librosa also requires `soundfi
 library libsndfile inside, so the guard will not notice that one. demucs-mlx needs none of them. Nothing in MUSIC-1
 uses them.
 
+*Corrected in MUSIC-2: demucs-mlx does ask for an LGPL package, `mlx-audio-io`, which is left out. See
+[Stem splitting on a Mac](2027-01-01-stem-splitting.md).*
+
 ## Spec
 
 **Guards.** Each runs locally and in CI, prints every problem it finds, and exits nonzero on any.

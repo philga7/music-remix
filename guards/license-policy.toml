@@ -5,6 +5,13 @@
 # Only installed on other systems, so their metadata is not here to read. Both from pypi.org.
 colorama = "BSD License" # Windows
 httpx2-jsfetch = "BSD-3-Clause" # browsers
+# Only installed on Apple Silicon. Word for word what each package says there; a test on the Mac checks it.
+demucs-mlx = "MIT License" # the code; the weights it downloads are not covered, see THIRD_PARTY.md
+mlx = "MIT"
+mlx-metal = "MIT"
+mlx-spectro = "MIT"
+numpy = "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0"
+tqdm = "MPL-2.0 AND MIT"
 
 [npm]
 qrcode-terminal = "Apache-2.0" # package.json "licenses" field; bundled inside npm, which semantic-release uses

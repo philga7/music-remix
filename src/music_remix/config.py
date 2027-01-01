@@ -2,6 +2,7 @@
 
 import argparse
 import ipaddress
+import math
 import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -9,6 +10,8 @@ from pathlib import Path
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
+DEFAULT_FOLDER = Path("~/Library/Application Support/Music Remix")
+DEFAULT_MINUTES = 20
 CONFIG_FILE = "music-remix.toml"
 
 
@@ -20,6 +23,9 @@ class ConfigError(ValueError):
 class Settings:
     host: str = DEFAULT_HOST
     port: int = DEFAULT_PORT
+    folder: Path = DEFAULT_FOLDER
+    max_minutes: float = DEFAULT_MINUTES
+    setup: bool = False
 
 
 def loopback_host(host: object) -> str:
@@ -47,9 +53,25 @@ def valid_port(port: object) -> int:
     return number
 
 
+def stems_folder(folder: object) -> Path:
+    path = Path(folder).expanduser() if isinstance(folder, (str, Path)) else Path()
+    if not path.is_absolute():
+        raise ConfigError(f"The stems folder must be a full path or start with ~, not {folder!r}.")
+    return path
+
+
+def valid_minutes(minutes: object) -> float:
+    if isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or not 0 < minutes < math.inf:
+        raise ConfigError(f"max_minutes must be a number above 0, not {minutes!r}.")
+    return minutes
+
+
 def load_settings(argv: Sequence[str] | None, *, env: Mapping[str, str], cwd: Path) -> Settings:
     parser = argparse.ArgumentParser(
         prog="music-remix", description="Remix your own songs, on this computer only."
+    )
+    parser.add_argument(
+        "command", nargs="?", choices=["setup"], help="setup: download the model that splits songs, then stop"
     )
     parser.add_argument("--host", help=f"loopback address to listen on (default {DEFAULT_HOST})")
     parser.add_argument("--port", help=f"port to listen on (default {DEFAULT_PORT})")
@@ -57,10 +79,11 @@ def load_settings(argv: Sequence[str] | None, *, env: Mapping[str, str], cwd: Pa
 
     path = cwd / CONFIG_FILE
     try:
-        file = tomllib.loads(path.read_text()).get("server", {}) if path.exists() else {}
+        toml = tomllib.loads(path.read_text()) if path.exists() else {}
     except tomllib.TOMLDecodeError as error:
         raise ConfigError(f"{CONFIG_FILE} cannot be read: {error}") from error
 
+    file, stems = toml.get("server", {}), toml.get("stems", {})
     # Every source is checked, so a wrong address is reported even when another source would win.
     hosts = [
         loopback_host(h) for h in (args.host, env.get("MUSIC_REMIX_HOST"), file.get("host")) if h is not None
@@ -68,4 +91,10 @@ def load_settings(argv: Sequence[str] | None, *, env: Mapping[str, str], cwd: Pa
     ports = [
         valid_port(p) for p in (args.port, env.get("MUSIC_REMIX_PORT"), file.get("port")) if p is not None
     ]
-    return Settings(host=(hosts or [DEFAULT_HOST])[0], port=(ports or [DEFAULT_PORT])[0])
+    return Settings(
+        host=(hosts or [DEFAULT_HOST])[0],
+        port=(ports or [DEFAULT_PORT])[0],
+        folder=stems_folder(stems.get("folder", DEFAULT_FOLDER)),
+        max_minutes=valid_minutes(stems.get("max_minutes", DEFAULT_MINUTES)),
+        setup=args.command == "setup",
+    )
