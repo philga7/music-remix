@@ -1,0 +1,4 @@
+{
+  "name": "music-remix",
+  "install": "bash .cursor/install-deps.sh"
+}

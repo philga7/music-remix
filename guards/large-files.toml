@@ -1,0 +1,6 @@
+# Fonts and images over 1 MB that Phil has approved. Each entry needs the path, sha256 and reason:
+#
+#   [[file]]
+#   path = "docs/example.png"
+#   sha256 = "..."
+#   reason = "why it has to be this big"

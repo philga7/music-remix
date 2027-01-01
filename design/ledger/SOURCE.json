@@ -1,0 +1,95 @@
+{
+  "repo": "philga7/informed-news",
+  "branch": "main",
+  "commit": "fa98ce76816121293fd0d710c7424b715cc5d909",
+  "date": "2027-01-01",
+  "files": [
+    {
+      "path": "tokens.css",
+      "sha256": "069a39178a8e92a95746f66ad44b65d1d78628512a9dc72cfe6d07563ab00093",
+      "kind": "extract",
+      "sources": [
+        {
+          "path": "apps/web/src/lib/fonts.css",
+          "sha256": "20c3254269c67a7aeef1736e0cb8f8bf6043e27d137b632cb11e9630a455eda9"
+        },
+        {
+          "path": "apps/web/src/lib/dashboard/ShellFrame.svelte",
+          "sha256": "c33c5341de8337894bc7576e23b9bd466036e326b7eaa0bf89d6740cd0bed496"
+        },
+        {
+          "path": "apps/web/src/lib/shell/ShellHeader.svelte",
+          "sha256": "14453075ddb01ad420fb46a9634af3e21b0fc51102f593f9e1d5c61239dfa0ce"
+        },
+        {
+          "path": "apps/web/src/lib/write/write.css",
+          "sha256": "87f5b4f01c10ab415f5bd4a3d9bd920b2e7b5c8488e62dca336afa32ecd596a4"
+        },
+        {
+          "path": "apps/web/src/lib/admin/AdminStoriesBody.svelte",
+          "sha256": "0eda4e2e14b9bcc71a69f050cbee1bdc2341bf1f161c9176b412037510a660cc"
+        }
+      ]
+    },
+    {
+      "path": "LEDGER.md",
+      "sha256": "9a84bb02ac0e7657aeff0d05010615220e165f600e9aca02326f6201bd51c32a",
+      "kind": "extract",
+      "sources": [
+        {
+          "path": "apps/web/src/lib/fonts.css",
+          "sha256": "20c3254269c67a7aeef1736e0cb8f8bf6043e27d137b632cb11e9630a455eda9"
+        },
+        {
+          "path": "apps/web/src/lib/dashboard/ShellFrame.svelte",
+          "sha256": "c33c5341de8337894bc7576e23b9bd466036e326b7eaa0bf89d6740cd0bed496"
+        },
+        {
+          "path": "apps/web/src/lib/shell/ShellHeader.svelte",
+          "sha256": "14453075ddb01ad420fb46a9634af3e21b0fc51102f593f9e1d5c61239dfa0ce"
+        },
+        {
+          "path": "apps/web/src/lib/write/write.css",
+          "sha256": "87f5b4f01c10ab415f5bd4a3d9bd920b2e7b5c8488e62dca336afa32ecd596a4"
+        },
+        {
+          "path": "apps/web/src/lib/admin/AdminStoriesBody.svelte",
+          "sha256": "0eda4e2e14b9bcc71a69f050cbee1bdc2341bf1f161c9176b412037510a660cc"
+        }
+      ]
+    },
+    {
+      "path": "fonts/Geist-Variable.woff2",
+      "sha256": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e",
+      "kind": "copy",
+      "sources": [
+        {
+          "path": "apps/web/static/shell/fonts/Geist-Variable.woff2",
+          "sha256": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e"
+        }
+      ]
+    },
+    {
+      "path": "fonts/GeistMono-Variable.woff2",
+      "sha256": "5d93ee62680bbec1abc5405c2658311f9396f6f9a821ef8551ec463887e600d4",
+      "kind": "copy",
+      "sources": [
+        {
+          "path": "apps/web/static/shell/fonts/GeistMono-Variable.woff2",
+          "sha256": "5d93ee62680bbec1abc5405c2658311f9396f6f9a821ef8551ec463887e600d4"
+        }
+      ]
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+      "kind": "copy",
+      "sources": [
+        {
+          "path": "apps/web/static/shell/fonts/OFL.txt",
+          "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137"
+        }
+      ]
+    }
+  ]
+}

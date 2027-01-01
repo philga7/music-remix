@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A newer push to a pull request cancels its older run. Runs on main are never cancelled: Release follows them.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: '0.11.32'
+
+jobs:
+  guards:
+    name: Guards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install Python packages
+        run: uv sync --locked
+      - name: No audio, model weights or large files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: uv run python -m guards.content ${BASE:+--base "$BASE"}
+      - name: No secrets in the history
+        run: scripts/scan-secrets.sh
+      - name: Licenses
+        run: uv run python -m guards.licenses
+      - name: Ledger pin and tokens
+        run: uv run python -m guards.ledger
+
+  # Linux CPU only. Installs packages and nothing else: no model weights, no audio.
+  tests:
+    name: Lint, types and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      - name: Install Python packages
+        run: uv sync --locked
+      - name: Install web packages
+        run: npm ci --prefix web
+      # Only Release uses these. Installed here so that a broken lockfile fails the pull request, not main.
+      - name: Install release tooling
+        run: npm ci
+      - name: Lint Python
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type-check Python
+        run: uv run mypy
+      - name: Lint web
+        run: npm run lint --prefix web
+      - name: Type-check web
+        run: npm run check --prefix web
+      - name: Build web
+        run: npm run build --prefix web
+      # The secret scan's own tests use this copy, so the tests themselves download nothing.
+      - name: Install gitleaks
+        run: scripts/scan-secrets.sh
+      - name: Tests
+        run: uv run pytest
+
+  # One name to require in a branch rule. It passes only when every job above passed.
+  gate:
+    name: CI passed
+    runs-on: ubuntu-latest
+    needs: [guards, tests]
+    if: always()
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done
