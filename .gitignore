@@ -1,0 +1,53 @@
+# Audio. Never commit any, including test audio (tests generate their own).
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[fF][lL][aA][cC]
+*.[aA][iI][fF][fF]
+*.[aA][iI][fF]
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[wW][mM][aA]
+/stems/
+/exports/
+/separated/
+
+# Model weights and the caches Demucs and MLX download them to
+*.th
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.ckpt
+*.bin
+.cache/
+checkpoints/
+demucs_models/
+mlx_models/
+models--*/
+
+# Local library and settings. Anchored, so source folders with these names are not hidden.
+/data/
+/library/
+/Library/
+/music/
+/Music/
+/music-remix.toml
+
+# Secrets
+.env*
+
+# Builds, tools and caches
+.venv/
+.tools/
+node_modules/
+/src/music_remix/static/
+dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.cursor/.install-lock-hash

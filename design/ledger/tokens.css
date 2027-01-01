@@ -1,0 +1,66 @@
+/* Ledger tokens, extracted read-only from philga7/informed-news. SOURCE.json records the commit and files.
+   Do not edit here: change Ledger in informed-news, then pin it again. */
+
+/* From apps/web/src/lib/fonts.css. Geist and Geist Mono, SIL OFL 1.1 (fonts/OFL.txt). */
+@font-face {
+	font-family: 'Geist';
+	src: url('./fonts/Geist-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	src: url('./fonts/GeistMono-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: dark;
+
+	--font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Surfaces */
+	--ledger-bg: #0a0a0b;
+	--ledger-panel: #111113;
+	--ledger-raised: #1d1d21;
+
+	/* Lines, always 1px */
+	--ledger-line: #242428;
+	--ledger-field-line: #34343a;
+	--ledger-control-line: #3f3f46;
+
+	/* Text */
+	--ledger-text: #ededed;
+	--ledger-secondary: #a1a1aa;
+	--ledger-muted: #8b8b93;
+
+	/* Signals */
+	--ledger-blue: #8fb3ff;
+	--ledger-amber: #e5a53d;
+	--ledger-green: #3fcf8e;
+	--ledger-red: #f87171;
+
+	/* Corners */
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 10px;
+}
+
+body,
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-sans);
+}
+
+/* Every control button is mono. */
+button {
+	font-family: var(--font-mono);
+}

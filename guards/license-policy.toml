@@ -1,0 +1,10 @@
+# Packages whose license cannot be read from the lockfile or the installed package.
+# Look the license up at the source before adding one, and say where it was found.
+
+[python]
+# Only installed on other systems, so their metadata is not here to read. Both from pypi.org.
+colorama = "BSD License" # Windows
+httpx2-jsfetch = "BSD-3-Clause" # browsers
+
+[npm]
+qrcode-terminal = "Apache-2.0" # package.json "licenses" field; bundled inside npm, which semantic-release uses

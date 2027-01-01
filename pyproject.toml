@@ -1,0 +1,43 @@
+[project]
+name = "music-remix"
+version = "0.0.0" # releases are versioned in package.json by semantic-release
+description = "A local app that remixes your own songs."
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi>=0.170.9", "uvicorn>=0.58.0"]
+
+[project.scripts]
+music-remix = "music_remix.__main__:main"
+
+[dependency-groups]
+dev = ["httpx2>=2.18", "mypy>=1.18", "pytest>=9.0", "ruff>=0.14", "tinycss2>=1.4"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "S603", "S607", "SIM102", "SIM114", "SIM905"] # asserts in tests; fixed git and npm commands; style
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_server.py" = ["S104"] # the tests ask for 0.0.0.0 to see it refused
+
+[tool.mypy]
+strict = true
+files = ["src", "guards", "tests"]
+
+[[tool.mypy.overrides]]
+module = "tinycss2.*"
+ignore_missing_imports = true
